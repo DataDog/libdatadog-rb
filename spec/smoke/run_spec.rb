@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-require_relative "smoke/symbols"
+require_relative "run"
 
-RSpec.describe Smoke::Symbols do
+RSpec.describe Smoke, ".validate_symbols!" do
   let(:path) { "/path with spaces/libdatadog_profiling.so" }
   let(:symbols) { (1..21).map { |i| "ddog_function_#{i}" } }
   let(:output) { symbols.map { |symbol| "#{symbol} T 1000 10\n" }.join }
@@ -15,7 +15,7 @@ RSpec.describe Smoke::Symbols do
   end
 
   def validate(darwin: false)
-    described_class.validate!(path, darwin: darwin)
+    described_class.validate_symbols!(path, darwin: darwin)
   end
 
   it "reads only defined dynamic symbols on Linux without shell interpolation" do

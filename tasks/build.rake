@@ -109,6 +109,10 @@ module BuildFromSource
   module Builder
     REQUIRED_EXTRA_FEATURES = %w[otel-thread-ctx data-pipeline-external-observations].freeze
 
+    # TEMPORARY: build the unreleased V1 FFI from DataDog/libdatadog#3041 instead of the
+    # v#{LIB_VERSION} tag. Revert to the tag (and bump LIB_VERSION) once it is released.
+    LIBDATADOG_REV = "8b2f4f1834cd6ce37f70905fcb34b19d1c6f22d8"
+
     class << self
       # Build the cargo install command for the builder crate's `release` binary.
       #
@@ -122,7 +126,7 @@ module BuildFromSource
         else
           [
             "--git", "https://github.com/DataDog/libdatadog",
-            "--tag", "v#{Libdatadog::LIB_VERSION}",
+            "--rev", LIBDATADOG_REV,
             "builder"
           ]
         end
@@ -176,7 +180,7 @@ namespace :libdatadog do
     features = ENV["LIBDATADOG_FEATURES"]
     install_cmd = BuildFromSource::Builder.cargo_install_cmd(source: source, features: features)
 
-    info = source ? "local: #{source}" : "v#{Libdatadog::LIB_VERSION}"
+    info = source ? "local: #{source}" : "rev #{BuildFromSource::Builder::LIBDATADOG_REV}"
     puts "Installing builder (#{info})..."
     system(*install_cmd) || raise("Failed to install builder via cargo")
 

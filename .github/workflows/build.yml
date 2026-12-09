@@ -248,7 +248,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: spec/smoke
-      - name: Smoke test (compile and run C program against libdatadog)
+      - name: Check exported symbols and run C smoke test
         run: docker exec validate ruby spec/smoke/run.rb
       - name: Stop container
         if: always()
@@ -292,7 +292,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: spec/smoke
-      - name: Smoke test (compile and run C program against libdatadog)
+      - name: Check exported symbols and run C smoke test
         run: ruby spec/smoke/run.rb
 
   publish:

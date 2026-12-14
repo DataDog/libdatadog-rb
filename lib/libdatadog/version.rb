@@ -2,7 +2,7 @@
 
 module Libdatadog
   # Current libdatadog version
-  LIB_VERSION = "52.0.0"
+  LIB_VERSION = "53.0.0"
 
   GEM_MAJOR_VERSION = "0"
   GEM_MINOR_VERSION = "0"

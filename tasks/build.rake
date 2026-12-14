@@ -109,9 +109,10 @@ module BuildFromSource
   module Builder
     REQUIRED_EXTRA_FEATURES = %w[otel-thread-ctx data-pipeline-external-observations].freeze
 
-    # TEMPORARY: build the unreleased V1 FFI from DataDog/libdatadog#3041 instead of the
-    # v#{LIB_VERSION} tag. Revert to the tag (and bump LIB_VERSION) once it is released.
-    LIBDATADOG_REV = "8b2f4f1834cd6ce37f70905fcb34b19d1c6f22d8"
+    # TEMPORARY: build libdatadog main, which has the V1 FFI (DataDog/libdatadog#3041) but no
+    # release yet, instead of the v#{LIB_VERSION} tag. Revert to the tag (and bump LIB_VERSION)
+    # once it is released.
+    LIBDATADOG_REV = "2d436d344b9545022f5c55789325fd6cd142cb9c"
 
     class << self
       # Build the cargo install command for the builder crate's `release` binary.

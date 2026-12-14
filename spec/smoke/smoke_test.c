@@ -54,8 +54,8 @@ static int verify_v1_construction_and_send(void) {
         .span_capacity = 1,
     };
     V1_CHECK(ddog_tracer_trace_chunks_v1_begin_chunk(chunks, &chunk_fields), "begin V1 chunk");
-    V1_CHECK(ddog_tracer_trace_chunks_v1_set_attr_string(chunks, DDOG_CHARSLICE_C("_dd.p.dm"),
-                                                         DDOG_CHARSLICE_C("-0")),
+    V1_CHECK(ddog_tracer_trace_chunks_v1_set_attr_string(chunks, DDOG_CHARSLICE_C("_dd.p.ts"),
+                                                         DDOG_CHARSLICE_C("02")),
              "set V1 chunk attribute");
 
     ddog_TracerSpanV1Fields span_fields = {

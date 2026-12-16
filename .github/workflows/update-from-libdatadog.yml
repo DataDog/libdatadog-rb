@@ -4,8 +4,8 @@ name: Update from libdatadog
 # upstream Notify Downstreams shim, which completes so that
 # notify-downstreams-dispatch.yml (resolved from upstream main) mints and
 # sends `libdatadog-released`, which starts this receiver. It bumps
-# LIB_VERSION in lib/libdatadog/version.rb and opens a draft PR. The main.yml
-# CI on that PR builds libdatadog from the new tag and validates it.
+# LIB_VERSION in lib/libdatadog/version.rb and opens a PR ready for review.
+# The main.yml CI on that PR builds libdatadog from the new tag and validates it.
 
 on: # yamllint disable-line rule:truthy
   repository_dispatch:
@@ -75,7 +75,7 @@ jobs:
           branch: auto-generate/update-libdatadog-${{ env.VERSION }}
           title: "Update libdatadog to ${{ env.VERSION }}"
           base: main
-          draft: true
+          draft: false
           delete-branch: true
           sign-commits: true
           commit-message: "build: update libdatadog to ${{ env.VERSION }}"
